@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Režimi · Atlas faktora · tjedno</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+* { box-sizing:border-box; } body { margin:0; background:var(--page); color:var(--ink); } a { color:var(--accent); text-decoration:none; }
+.rg { max-width:1500px; }
+.rg h1 { font-size:26px; margin:18px 0 8px; } .rg h2 { font-size:18px; margin:32px 0 8px; }
+.rg p { max-width:100ch; color:var(--ink-2); line-height:1.55; margin:0 0 12px; }
+.rg .wrap { overflow-x:auto; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.rg table { border-collapse:collapse; font-size:13px; width:100%; font-variant-numeric:tabular-nums; }
+.rg th, .rg td { padding:6px 10px; border-bottom:1px solid var(--grid); text-align:right; white-space:nowrap; }
+.rg th { color:var(--ink-2); font-weight:600; position:sticky; top:0; background:var(--surface); }
+.rg th.l, .rg td.l { text-align:left; } .rg td.note { white-space:normal; color:var(--muted); min-width:260px; }
+.rg th button { all:unset; cursor:pointer; } .rg th button:focus-visible { outline:2px solid var(--accent); }
+.rg tr.pick { cursor:pointer; } .rg tr.pick:hover, .rg tr.on { background:var(--wash); }
+.rg .sig { font-weight:700; color:var(--ink); } .rg .dim { color:var(--muted); }
+.rg .bar { display:flex; flex-wrap:wrap; gap:14px; align-items:end; margin:0 0 10px; font-size:13px; color:var(--ink-2); }
+.rg .bar label { display:grid; gap:3px; } .rg select, .rg input[type=search] { font:inherit; padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--ink); }
+.rg .bar label.chk { display:flex; gap:6px; align-items:center; padding-bottom:6px; } .rg #cnt { margin-left:auto; color:var(--muted); }
+.rg .setbar { align-items:center; margin:4px 0 16px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); } .rg .setbar strong { color:var(--ink); }
+.rg { --rg-low:#257de0; --rg-mid:#cfccd2; --rg-high:#ec4647; }
+@media (prefers-color-scheme:dark) { .rg { --rg-low:#338ced; --rg-mid:#57505c; --rg-high:#eb6263; } }
+.rg .rgcharts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr)); gap:14px; margin:0 0 12px; }
+.rg .rgcard { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:12px 14px 6px; min-width:0; }
+.rg .rgcard h3 { font-size:14px; margin:0 0 2px; } .rg .rgcard p { font-size:12px; margin:0 0 6px; }
+.rg svg { display:block; width:100%; } .rg svg text { font-size:11px; fill:var(--muted); font-variant-numeric:tabular-nums; } .rg svg text.band { fill:var(--ink-2); }
+.rg .legend { display:flex; gap:14px; font-size:12px; color:var(--ink-2); margin:2px 0 6px 48px; } .rg .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+#rgtip { position:fixed; display:none; z-index:10; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font:12px/1.4 "Inter","Segoe UI",sans-serif; box-shadow:0 4px 14px rgba(0,0,0,.14); min-width:150px; }
+#rgtip .h { font-weight:600; margin-bottom:4px; } #rgtip .r { display:flex; justify-content:space-between; gap:16px; } #rgtip .r span { color:var(--ink-2); } #rgtip b { font-variant-numeric:tabular-nums; }
+.rg #factors { max-height:75vh; overflow:auto; }
+.rg th.grp, .rg td.grp { border-left:1px solid var(--grid); } .rg thead tr:first-child th.grp { text-align:center; }
+</style>
+</head>
+<body>
+<header class="mast"><div class="navinner"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Atlas faktora · tjedno</a><nav aria-label="Glavna navigacija"><a href="../index.html">Glavni atlas</a><a href="index.html">Tjedno</a><a href="../finfeatures/index.html">Finfeatures</a><a href="../sharadar/index.html">Sharadar</a><a aria-current="page" href="rezimi.html">Režimi</a><a href="metodologija.html">Metodologija</a></nav></div></header>
+<main class="rg">
+<h1>Tržišni režimi</h1>
+<p>Ovisi li prinos faktora o stanju tržišta na dan formiranja portfelja. Za svaki faktor i svaku režimsku varijablu prinos idućeg razdoblja (mjeseca ili tjedna) regresira se na percentil varijable na dan formiranja; percentil se računa samo prema povijesti do tog dana. Testirani su svi faktori svih skupova, primarni sort, bruto, do kraja 2024., na dva uzorka koja se biraju u izborniku „Uzorak“: cijeli univerzum i sort unutar Russell 3000 (članovi ETF-a IWV, od sredine 2009.).</p>
+<p>Uz ovoliko testova pojedinačni |t| &gt; 2 javlja se i slučajno. Mjerodavni su stupac „p pomakom“ (koliko se često toliki broj značajnih faktora dobije kad se serija režima kružno pomakne prema prinosima) i BH q; oba se računaju unutar svakog skupa faktora zasebno. Standardni skup od deset varijabli nema NFCI (revidira se unatrag), a HY spread zamjenjuje Baa spread; VIX, promjena stopa i dvije vlastite varijable faktora dodane su izvan tog skupa.</p>
+<div class="bar setbar"><label>Skup faktora<select id="fset" title="Svi skupovi zajedno ili samo jedan"></select></label><label>Uzorak<select id="funi" title="Cijeli univerzum ili sort unutar Russell 3000 (članovi ETF-a IWV); serije unutar indeksa počinju sredinom 2009."></select></label><span>Stranica prikazuje sve skupove: glavni atlas uz mjesečni i tjedni rebalans te finfeatures. Izbornik sužava obje tablice na jedan skup. Sharadar registar ponavlja hipoteze glavnog atlasa na drugim podacima, pa se prikazuje samo kad je odabran i ne ulazi u „Svi skupovi“: to nisu dodatni testovi ni neovisna potvrda.</span></div>
+<h2>Varijable</h2>
+<p>Klik na redak prikazuje faktore za tu varijablu.</p>
+<div class="wrap"><table id="vars"><thead></thead><tbody></tbody></table></div>
+<h2 id="stitle">Kretanje varijable</h2>
+<p id="snote"></p>
+<div id="series"><div class="rgcharts"><div class="rgcard"><h3>Percentil i tercil</h3><p>Percentil varijable prema vlastitoj povijesti do tog datuma. Traka ispod grafa pokazuje u kojem je tercilu varijabla bila.</p><div id="c-pct"></div>
+<div class="legend"><span><i class="sw" style="background:var(--rg-low)"></i>nisko (do 33 %)</span><span><i class="sw" style="background:var(--rg-mid)"></i>srednje</span><span><i class="sw" style="background:var(--rg-high)"></i>visoko (iznad 67 %)</span></div></div>
+<div class="rgcard"><h3>Vrijednost varijable</h3><p>Sirova vrijednost na datum formiranja, u jedinicama iz stupca „Konstrukcija“.</p><div id="c-raw"></div></div></div>
+<div class="wrap" id="tstats"></div></div>
+<h2 id="ftitle">Faktori</h2>
+<p>Nagib je razlika prinosa po razdoblju (mjesec, odnosno tjedan) između najvišeg i najnižeg percentila varijable, u postotnim bodovima. Sharpe i godišnji prinos dani su po tercilima percentila (nisko, srednje, visoko). Predznak se odnosi na faktor u smjeru kojim se trguje u registru.</p>
+<div class="bar"><label>Varijabla<select id="fvar"></select></label><label>Traži faktor<input type="search" id="fq" placeholder="naziv ili skup"></label>
+<label class="chk"><input type="checkbox" id="fst"> isti predznak u obje polovice razdoblja</label><label class="chk"><input type="checkbox" id="ft2"> samo |t| &gt; 2</label><span id="cnt"></span></div>
+<div class="wrap" id="factors"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</main>
+<script src="data/regimes.js"></script>
+<script>window.FS_REGIMES_HOME = "w";</script>
+<script>
+(() => {
+  const D = window.FS_REGIMES, $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const f = (x, d = 2) => x == null ? "–" : Number(x).toFixed(d);
+  const setOf = Object.fromEntries(D.sets.map(s => [s.k, s])), label = Object.fromEntries(D.vars.map(x => [x.v, x.label]));
+  const sumAll = {}; for (const r of D.sum) sumAll[r.u + "|" + r.k + "|" + r.v] = r;
+  const sum = new Proxy({}, { get: (_, key) => sumAll[state.u + "|" + key] });
+  const h = location.hash.slice(1).split(":");
+  const MAIN = D.sets.filter(s => !s.variant), home = setOf[window.FS_REGIMES_HOME];
+  const state = { set: (h[0] === "all" || setOf[h[0]]) ? h[0] : (home && home.variant ? home.k : "all"), v: D.vars.some(x => x.v === h[1]) ? h[1] : D.vars[0].v, u: D.samples.some(x => x.k === h[2]) ? h[2] : "all", k: "t", dir: -1 };
+  $("#funi").innerHTML = D.samples.map(x => `<option value="${x.k}">${esc(x.label)}</option>`).join("");
+  const sig = p => p != null && p <= 0.05 ? "sig" : "";
+  $("#fset").innerHTML = `<option value="all">Svi skupovi (${MAIN.reduce((a, s) => a + s.n, 0)} faktora)</option>` + D.sets.map(s => `<option value="${s.k}">${esc(s.label)}${s.variant ? " · iste hipoteze, drugi podaci" : ""} (${s.n})</option>`).join("");
+  $("#fvar").innerHTML = D.vars.map(x => `<option value="${x.v}">${esc(x.label)}</option>`).join("");
+  const drawVars = () => {
+    const name = x => `<td class=l>${esc(x.label)}${x.standard ? "" : " <span class=dim>(dodatna)</span>"}</td><td class="l note">${esc(x.note)}</td>`;
+    if (state.set === "all") {
+      $("#vars thead").innerHTML = "<tr><th class=l rowspan=2>Varijabla</th><th class=l rowspan=2>Konstrukcija</th>" + MAIN.map(s => `<th colspan=3 class=grp>${esc(s.label)}</th>`).join("") + "</tr><tr>" +
+        MAIN.map(() => "<th class=grp title=\"Faktori s |t| > 2 od testiranih\">|t| &gt; 2</th><th title=\"Prosječan broj faktora s |t| > 2 kad se serija režima kružno pomakne\">Slučajno</th><th title=\"Udio pomaka s barem toliko značajnih faktora\">p pomakom</th>").join("") + "</tr>";
+      $("#vars tbody").innerHTML = D.vars.map(x => `<tr class="pick${x.v === state.v ? " on" : ""}" data-v="${x.v}">${name(x)}` + MAIN.map(s => { const r = sum[s.k + "|" + x.v]; return r ? `<td class="grp ${sig(r.p)}">${r.n_t2} / ${r.units}</td><td>${f(r.null, 1)}</td><td class="${sig(r.p)}">${f(r.p, 3)}</td>` : "<td class=grp>–</td><td>–</td><td>–</td>"; }).join("") + "</tr>").join("");
+    } else {
+      $("#vars thead").innerHTML = "<tr><th class=l>Varijabla</th><th class=l>Konstrukcija</th><th title=\"Broj testiranih faktora\">Faktora</th><th title=\"Faktori s |t| > 2\">|t| &gt; 2</th><th title=\"Prosječan broj faktora s |t| > 2 kad se serija režima kružno pomakne\">Očekivano slučajno</th><th title=\"95. percentil tog broja\">95 %</th><th title=\"Udio pomaka s barem toliko značajnih faktora\">p pomakom</th><th title=\"Faktori s BH q do 0,10\">BH q ≤ 0,10</th><th title=\"Faktori kojima varijabla predviđa apsolutno odstupanje prinosa\">Predviđa volatilnost</th></tr>";
+      $("#vars tbody").innerHTML = D.vars.map(x => { const r = sum[state.set + "|" + x.v]; return `<tr class="pick${x.v === state.v ? " on" : ""}" data-v="${x.v}">${name(x)}` + (r ? `<td>${r.units}</td><td class="${sig(r.p)}">${r.n_t2}</td><td>${f(r.null, 1)}</td><td>${r.q95 ?? "–"}</td><td class="${sig(r.p)}">${f(r.p, 3)}</td><td>${r.bh}</td><td>${r.vol}</td>` : "<td colspan=7>–</td>") + "</tr>"; }).join("");
+    }
+  };
+  /* ---------- the variable over time: percentile, tercile state, raw value ---------- */
+  const SER = D.series || {}, TERC = [["nisko", "var(--rg-low)"], ["srednje", "var(--rg-mid)"], ["visoko", "var(--rg-high)"]];
+  const tercOf = p => p == null ? null : p <= 1 / 3 ? 0 : p <= 2 / 3 ? 1 : 2;
+  const tipEl = document.createElement("div"); tipEl.id = "rgtip"; document.body.appendChild(tipEl);
+  const showTip = (html, ev) => { tipEl.innerHTML = html; tipEl.style.display = "block"; const w = tipEl.offsetWidth, hh = tipEl.offsetHeight;
+    tipEl.style.left = Math.max(4, ev.clientX + 14 + w > innerWidth - 8 ? ev.clientX - w - 14 : ev.clientX + 14) + "px";
+    tipEl.style.top = Math.max(4, ev.clientY + 14 + hh > innerHeight - 8 ? ev.clientY - hh - 14 : ev.clientY + 14) + "px"; };
+  const hideTip = () => { tipEl.style.display = "none"; };
+  function lineChart(host, ms, ys, opt) {
+    const idx = ys.map((y, i) => y == null ? -1 : i).filter(i => i >= 0);
+    if (idx.length < 2) { host.innerHTML = `<p class="dim">Nema podataka.</p>`; return; }
+    const W = Math.max(320, host.clientWidth), plotH = 190, strip = opt.terc ? 22 : 0, H = plotH + strip + 26, m = { l: 48, r: opt.bands ? 62 : 14, t: 8 };
+    const x0 = ms[0], x1 = ms[ms.length - 1], vals = idx.map(i => ys[i]);
+    let y0 = opt.min ?? Math.min(...vals), y1 = opt.max ?? Math.max(...vals);
+    if (y0 === y1) { y0 -= 1; y1 += 1; }
+    if (opt.min == null) { const pad = (y1 - y0) * 0.06; y0 -= pad; y1 += pad; }
+    const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (1 - (v - y0) / (y1 - y0)) * (plotH - m.t);
+    const ticks = opt.ticks || Array.from({ length: 5 }, (_, i) => y0 + (y1 - y0) * i / 4);
+    let g = "";
+    if (opt.bands) [[0, 1 / 3, 0], [1 / 3, 2 / 3, 1], [2 / 3, 1, 2]].forEach(([a, b, k]) => {
+      g += `<rect x="${m.l}" y="${Y(b)}" width="${W - m.l - m.r}" height="${Y(a) - Y(b)}" fill="${TERC[k][1]}" opacity="${k === 1 ? 0 : 0.07}"/>` +
+        `<text x="${W - m.r + 8}" y="${(Y(a) + Y(b)) / 2 + 4}" class="band">${TERC[k][0]}</text>`; });
+    for (const v of ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${opt.fmt(v)}</text>`;
+    const yr0 = new Date(x0).getUTCFullYear() + 1, yr1 = new Date(x1).getUTCFullYear(), every = Math.max(1, Math.ceil((yr1 - yr0 + 1) / Math.max(2, Math.floor((W - m.l - m.r) / 56))));
+    for (let y = yr0; y <= yr1; y += every) g += `<text x="${X(Date.UTC(y, 0, 1))}" y="${H - 6}" text-anchor="middle">${y}</text>`;
+    let d = "", pen = false;
+    ys.forEach((y, i) => { if (y == null) { pen = false; return; } d += (pen ? "L" : "M") + X(ms[i]).toFixed(1) + " " + Y(y).toFixed(1); pen = true; });
+    g += `<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (opt.terc) {
+      // State strip: one segment per run of the same tercile, 2px surface gap between segments.
+      let a = null;
+      const step = (x1 - x0) / (ms.length - 1), seg = (from, to, k) => { const xa = X(ms[from] - step / 2), xb = X(ms[to] + step / 2); g += `<rect x="${Math.max(m.l, xa) + 1}" y="${plotH + 6}" width="${Math.max(1, Math.min(W - m.r, xb) - Math.max(m.l, xa) - 2)}" height="12" rx="2" fill="${TERC[k][1]}"/>`; };
+      opt.terc.forEach((k, i) => { if (a != null && (k == null || k !== opt.terc[a])) { seg(a, i - 1, opt.terc[a]); a = null; } if (k != null && a == null) a = i; });
+      if (a != null) seg(a, ms.length - 1, opt.terc[a]);
+    }
+    g += `<line class="ch" y1="${m.t}" y2="${plotH + strip}" stroke="var(--axis)" visibility="hidden"/><circle class="dot" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>` +
+      `<rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${plotH + strip}" fill="transparent"/>`;
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.label)}">${g}</svg>`;
+    const svg = host.querySelector("svg"), ch = svg.querySelector(".ch"), dot = svg.querySelector(".dot");
+    svg.querySelector(".hit").addEventListener("mousemove", ev => {
+      const box = svg.getBoundingClientRect(), tv = x0 + ((ev.clientX - box.left) * (W / box.width) - m.l) / (W - m.l - m.r) * (x1 - x0);
+      let i = idx[0], best = Infinity; for (const j of idx) { const dd = Math.abs(ms[j] - tv); if (dd < best) { best = dd; i = j; } }
+      ch.setAttribute("x1", X(ms[i])); ch.setAttribute("x2", X(ms[i])); ch.setAttribute("visibility", "visible");
+      dot.setAttribute("cx", X(ms[i])); dot.setAttribute("cy", Y(ys[i])); dot.setAttribute("visibility", "visible");
+      showTip(opt.tip(i), ev);
+    });
+    svg.querySelector(".hit").addEventListener("mouseleave", () => { hideTip(); ch.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+  }
+  function drawSeries() {
+    const weekly = state.set === "w", S = SER[weekly ? "w" : "m"], unit = weekly ? "tj." : "mj.", host = $("#series");
+    const raw = S && S.raw[state.v], pct = S && S.pct[state.v];
+    $("#stitle").textContent = "Kretanje varijable: " + label[state.v];
+    if (!raw || !pct) { host.hidden = true; $("#snote").textContent = "Ova varijabla je vlastita za svaki faktor (računa se iz njegovih prinosa), pa nema jednu zajedničku seriju."; return; }
+    host.hidden = false;
+    const ms = S.dates.map(d => Date.parse(d)), terc = pct.map(tercOf), n = terc.filter(k => k != null).length;
+    const fd = d => weekly ? d : d.slice(0, 7), fv = v => Math.abs(v) >= 100 ? f(v, 0) : Math.abs(v) >= 10 ? f(v, 1) : f(v, 2);
+    const tip = i => `<div class="h">${fd(S.dates[i])}</div><div class="r"><span>Vrijednost</span><b>${raw[i] == null ? "–" : fv(raw[i])}</b></div><div class="r"><span>Percentil</span><b>${pct[i] == null ? "–" : f(pct[i] * 100, 0) + " %"}</b></div><div class="r"><span>Tercil</span><b>${terc[i] == null ? "–" : TERC[terc[i]][0]}</b></div>`;
+    lineChart($("#c-pct"), ms, pct, { min: 0, max: 1, ticks: [0, 1 / 3, 2 / 3, 1], fmt: v => f(v * 100, 0) + " %", bands: true, terc, tip, label: "Percentil varijable kroz vrijeme" });
+    lineChart($("#c-raw"), ms, raw, { fmt: fv, tip, label: "Vrijednost varijable kroz vrijeme" });
+    // Runs of the same tercile.
+    const runs = []; let a = null;
+    terc.forEach((k, i) => { if (a != null && k !== terc[a]) { runs.push([terc[a], a, i - 1]); a = null; } if (k != null && a == null) a = i; });
+    if (a != null) runs.push([terc[a], a, terc.length - 1]);
+    const long = weekly ? 26 : 6;
+    $("#tstats").innerHTML = `<table><thead><tr><th class=l>Tercil percentila</th><th title="Udio datuma formiranja u tom tercilu">Udio razdoblja</th><th>Razdoblja</th><th title="Neprekinuti nizovi datuma u istom tercilu">Epizoda</th><th>Najdulja</th><th class=l>Epizode od najmanje ${long} ${unit}</th></tr></thead><tbody>` + TERC.map((t, k) => {
+      const r = runs.filter(x => x[0] === k), cnt = r.reduce((s, x) => s + x[2] - x[1] + 1, 0), mx = r.reduce((s, x) => Math.max(s, x[2] - x[1] + 1), 0);
+      const big = r.filter(x => x[2] - x[1] + 1 >= long).map(x => `${fd(S.dates[x[1]])} – ${fd(S.dates[x[2]])} (${x[2] - x[1] + 1})`).join("; ");
+      return `<tr><td class=l><i class="sw" style="background:${t[1]}"></i>${t[0]}</td><td>${f(100 * cnt / n, 0)} %</td><td>${cnt}</td><td>${r.length}</td><td>${mx} ${unit}</td><td class="l note">${big || "–"}</td></tr>`; }).join("") + "</tbody></table>";
+    const share = k => f(100 * terc.filter(x => x === k).length / n, 0) + " %";
+    $("#snote").textContent = `${weekly ? "Tjedni" : "Mjesečni"} datumi formiranja, ${fd(S.dates[terc.findIndex(k => k != null)])} – ${fd(S.dates[S.dates.length - 1])} (${n}). Percentil se računa samo prema povijesti varijable do tog datuma, pa tercili ne dijele razdoblje na jednake trećine: nisko ${share(0)}, srednje ${share(1)}, visoko ${share(2)}. Test nagiba koristi cijeli percentil, a Sharpe po tercilima ove tri skupine datuma; malo epizoda u nekom tercilu znači da nalaz za taj tercil počiva na malo neovisnih razdoblja.` + (state.u === "r3000" ? " Uzorak Russell 3000 koristi datume od sredine 2009." : "");
+  }
+  const draw = () => {
+    const all = state.set === "all";
+    const cols = [["f", "Faktor", "", 1], ["d", "Skup podataka", "", 1]].concat(all ? [["k", "Skup faktora", "Glavni atlas ili finfeatures, mjesečni ili tjedni rebalans", 1]] : []).concat([["n", "Razdoblja", "Broj mjeseci, odnosno tjedana"], ["m", "Prinos god. %", "Bezuvjetni godišnji prinos faktora"], ["s", "Nagib", "Razlika prinosa po razdoblju (mjesec ili tjedan), najviši minus najniži percentil, u postotnim bodovima"], ["t", "t", "Newey-West t nagiba"],
+      ["h1", "t do 2015.", "Nagib u prvoj polovici (do kraja 2015.)"], ["h2", "t od 2016.", "Nagib u drugoj polovici"], ["q", "BH q", "Računa se unutar skupa faktora"], ["p", "p pomakom", "Udio kružnih pomaka s barem tolikim |t|"],
+      ["lo", "Sharpe nisko", "Godišnji Sharpe u donjem tercilu varijable"], ["mi", "Sharpe srednje", ""], ["hi", "Sharpe visoko", "Godišnji Sharpe u gornjem tercilu"], ["ml", "Prinos nisko %", "Godišnji prinos u donjem tercilu"], ["mh", "Prinos visoko %", "Godišnji prinos u gornjem tercilu"], ["vt", "t volatilnosti", "Predviđa li varijabla apsolutno odstupanje prinosa"]]);
+    const q = $("#fq").value.trim().toLowerCase(), st = $("#fst").checked, t2 = $("#ft2").checked;
+    let r = D.rows.filter(x => x.u === state.u && x.v === state.v && (all ? !setOf[x.k].variant : x.k === state.set) && (!q || (x.f + " " + x.d).toLowerCase().includes(q)) && (!t2 || Math.abs(x.t) > 2) && (!st || (x.h1 != null && x.h2 != null && Math.sign(x.h1) === Math.sign(x.h2))));
+    const k = (state.k === "k" && !all) ? "t" : state.k, text = k === "f" || k === "d" || k === "k", abs = k === "t" || k === "s" || k === "h1" || k === "h2" || k === "vt";
+    r.sort((a, b) => text ? state.dir * String(a[k]).localeCompare(String(b[k])) : state.dir * ((abs ? Math.abs(a[k] ?? 0) : (a[k] ?? -Infinity)) - (abs ? Math.abs(b[k] ?? 0) : (b[k] ?? -Infinity))));
+    $("#tbl thead").innerHTML = "<tr>" + cols.map(c => `<th class="${c[3] ? "l" : ""}" title="${esc(c[2])}" aria-sort="${c[0] === k ? (state.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" data-k="${c[0]}">${c[1]}${c[0] === k ? (state.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("") + "</tr>";
+    $("#tbl tbody").innerHTML = r.map(x => `<tr><td class=l>${esc(x.f)}</td><td class="l dim">${esc(x.d)}</td>${all ? `<td class="l dim">${esc(setOf[x.k].short)}</td>` : ""}<td>${x.n}</td><td>${f(x.m, 1)}</td><td>${f(x.s, 2)}</td><td class="${Math.abs(x.t) > 2 ? "sig" : ""}">${f(x.t)}</td><td>${f(x.h1)}</td><td>${f(x.h2)}</td><td class="${x.q != null && x.q <= 0.1 ? "sig" : ""}">${x.q == null ? "–" : x.q}</td><td>${f(x.p, 3)}</td><td>${f(x.lo)}</td><td>${f(x.mi)}</td><td>${f(x.hi)}</td><td>${f(x.ml, 1)}</td><td>${f(x.mh, 1)}</td><td>${f(x.vt)}</td></tr>`).join("");
+    $("#cnt").textContent = r.length + " faktora"; $("#ftitle").textContent = "Faktori: " + label[state.v]; $("#fvar").value = state.v; $("#fset").value = state.set; $("#funi").value = state.u;
+    history.replaceState(null, "", "#" + state.set + ":" + state.v + ":" + state.u); drawVars(); drawSeries();
+  };
+  $("#vars tbody").addEventListener("click", e => { const tr = e.target.closest("tr[data-v]"); if (tr) { state.v = tr.dataset.v; draw(); $("#ftitle").scrollIntoView({ behavior: "smooth" }); } });
+  $("#tbl thead").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (!b) return; if (state.k === b.dataset.k) state.dir = -state.dir; else { state.k = b.dataset.k; state.dir = ["f", "d", "k", "q", "p"].includes(b.dataset.k) ? 1 : -1; } draw(); });
+  $("#fvar").addEventListener("change", e => { state.v = e.target.value; draw(); });
+  $("#fset").addEventListener("change", e => { state.set = e.target.value; draw(); });
+  $("#funi").addEventListener("change", e => { state.u = e.target.value; draw(); });
+  for (const id of ["#fq", "#fst", "#ft2"]) $(id).addEventListener("input", draw);
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawSeries, 150); });
+  draw();
+})();
+</script>
+</body>
+</html>
